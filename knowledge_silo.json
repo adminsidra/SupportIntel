@@ -1,0 +1,38 @@
+[
+  {
+    "id": "POL-001",
+    "category": "Refunds",
+    "title": "Standard Refund Policy",
+    "content": "Customers are eligible for a full refund within 30 days of purchase provided the item is unused and in its original packaging. For digital goods, refunds are only issued if the software has not been activated. Refunds typically take 5-7 business days to process back to the original payment method."
+  },
+  {
+    "id": "POL-002",
+    "category": "Refunds",
+    "title": "Exception for Defective Items",
+    "content": "If a product is received defective or damaged, the 30-day limit is extended to 90 days. The customer must provide photographic evidence of the defect. Return shipping costs are covered by the company. A replacement can be offered in lieu of a refund if the customer prefers."
+  },
+  {
+    "id": "POL-003",
+    "category": "Shipping",
+    "title": "Missing or Stolen Packages",
+    "content": "If a package is marked as delivered but the customer has not received it, agents must first advise the customer to check with neighbors and building management. Wait 48 hours before filing a claim with the carrier. If the package remains lost, initiate a reshipment using expedited shipping at no cost to the customer."
+  },
+  {
+    "id": "POL-004",
+    "category": "Shipping",
+    "title": "International Shipping Delays",
+    "content": "International orders may face customs delays of up to 14 days. Agents should check the international tracking portal and advise the customer that customs processing times are out of the company's control. Do not issue a refund for delays unless the package has been stuck in transit for more than 21 days."
+  },
+  {
+    "id": "POL-005",
+    "category": "Technical Troubleshooting",
+    "title": "Account Login and 2FA Issues",
+    "content": "If a user is locked out due to a forgotten password or lost 2FA device, they must complete the identity verification form. Agents cannot manually bypass 2FA under any circumstances. Once verified, agents can send a one-time login link valid for 15 minutes."
+  },
+  {
+    "id": "POL-006",
+    "category": "Technical Troubleshooting",
+    "title": "Data Sync Failures in App",
+    "content": "For cloud sync failures, first ask the customer to force close the app, clear the cache (Android) or reinstall (iOS), and ensure they are on Wi-Fi. If the issue persists, escalate to Tier 2 Engineering with the device model and OS version. Do not suggest a factory reset of the device."
+  }
+]

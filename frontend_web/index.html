@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support Intelligence</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <!-- Chart.js for Performance Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="ph ph-headset"></i>
+                <span>SupportIntel</span>
+            </div>
+            
+            <div class="agent-profile">
+                <div class="avatar">
+                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=b6e3f4" alt="Agent Avatar">
+                    <span class="status-indicator"></span>
+                </div>
+                <div class="agent-info">
+                    <span class="agent-name">Agent Alex</span>
+                    <span class="agent-role">Tier 1 Support</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="ph ph-squares-four"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i class="ph ph-ticket"></i> Active Tickets <span class="badge">12</span></a>
+                <a href="#" class="nav-item"><i class="ph ph-books"></i> Knowledge Base</a>
+                <a href="#" class="nav-item"><i class="ph ph-chart-line-up"></i> Performance</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item"><i class="ph ph-gear"></i> Settings</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Global search for tickets, users, or policies...">
+                </div>
+                <div class="topbar-actions">
+                    <button class="action-btn"><i class="ph ph-bell"></i><span class="notification-dot"></span></button>
+                    <button class="primary-btn"><i class="ph ph-plus"></i> New Ticket</button>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <!-- Dashboard View -->
+                <div class="view-section" id="view-dashboard" data-view="Dashboard">
+                    <div class="dashboard-content">
+                        <div class="header-title">
+                    <h1>Intelligence Dashboard</h1>
+                    <p>AI-assisted insights to reduce your Average Handle Time.</p>
+                </div>
+
+                <div class="grid-layout">
+                    <!-- Left Column: Context Summary -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2><i class="ph ph-envelope-open"></i> Context Extraction</h2>
+                            <span class="badge ai-badge">AI Powered</span>
+                        </div>
+                        <div class="panel-body">
+                            <p class="helper-text">Simulate a customer email below to instantly extract key actionable insights.</p>
+                            <textarea id="emailInput" placeholder="Paste the customer's email here...
+Example: I ordered a package two weeks ago and it still hasn't arrived. I am extremely frustrated!"></textarea>
+                            <button id="extractBtn" class="primary-btn full-width">
+                                <span>Extract Insights</span>
+                                <i class="ph ph-magic-wand"></i>
+                            </button>
+                            
+                            <!-- Results Container -->
+                            <div id="summaryResults" class="results-container hidden">
+                                <div class="result-card">
+                                    <span class="label">Key Issue</span>
+                                    <h3 id="resIssue">Loading...</h3>
+                                </div>
+                                <div class="result-card">
+                                    <span class="label">Customer Emotion</span>
+                                    <div id="resEmotion" class="emotion-badge">Loading...</div>
+                                </div>
+                                <div class="result-card">
+                                    <span class="label">Required Action</span>
+                                    <h3 id="resAction" class="action-text">Loading...</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Live Inquiry & RAG -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2><i class="ph ph-lightning"></i> Live Inquiry Resolution</h2>
+                            <span class="pulse-indicator"></span>
+                        </div>
+                        <div class="panel-body">
+                            <p class="helper-text">Start typing a customer issue. Semantic search will instantly surface relevant policies and draft a response.</p>
+                            
+                            <div class="live-input-container">
+                                <i class="ph ph-chat-circle-text icon-left"></i>
+                                <input type="text" id="liveQuery" placeholder="e.g., 'missing package' or 'app sync failed'...">
+                                <div class="loader hidden" id="searchLoader"></div>
+                            </div>
+
+                            <div id="searchResults" class="hidden">
+                                <!-- Policy Card -->
+                                <div class="policy-card">
+                                    <div class="card-top">
+                                        <h3 id="policyTitle">Policy Title</h3>
+                                        <span id="policyCategory" class="badge category-badge">Category</span>
+                                    </div>
+                                    <p id="policyContent">Policy content goes here...</p>
+                                    <div class="card-footer">
+                                        <span id="policyId" class="text-muted">ID: POL-000</span>
+                                    </div>
+                                </div>
+
+                                <!-- AI Response Card -->
+                                <div class="response-card">
+                                    <div class="card-top">
+                                        <h3><i class="ph ph-chat-teardrop-dots"></i> Suggested Empathic Response</h3>
+                                    </div>
+                                    <p id="aiResponse" class="italic-text">"Response text..."</p>
+                                    <button class="secondary-btn copy-btn" onclick="copyResponse()">
+                                        <i class="ph ph-copy"></i> Copy to Clipboard
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Empty State -->
+                            <div id="emptySearchState" class="empty-state">
+                                <i class="ph ph-keyboard"></i>
+                                <p>Awaiting input...</p>
+                            </div>
+                            
+                            <!-- No Results State -->
+                            <div id="noResultsState" class="empty-state hidden">
+                                <i class="ph ph-warning-circle"></i>
+                                <p>No matching policy found.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Tickets View -->
+                <div class="view-section hidden" id="view-tickets" data-view="Active Tickets">
+                    <div class="dashboard-content">
+                        <div class="header-title">
+                            <h1>Active Tickets</h1>
+                            <p>Manage and resolve your open support inquiries.</p>
+                        </div>
+                        <div class="panel">
+                            <div class="panel-body" style="padding: 0;">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ticket ID</th>
+                                            <th>Customer</th>
+                                            <th>Issue</th>
+                                            <th>Status</th>
+                                            <th>Priority</th>
+                                            <th>Time</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ticketsTableBody">
+                                        <!-- populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Knowledge Base View -->
+                <div class="view-section hidden" id="view-knowledge" data-view="Knowledge Base">
+                    <div class="dashboard-content">
+                        <div class="header-title">
+                            <h1>Knowledge Base</h1>
+                            <p>Internal company policies and standard operating procedures.</p>
+                        </div>
+                        <div class="kb-grid" id="kbGrid">
+                            <!-- populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance View -->
+                <div class="view-section hidden" id="view-performance" data-view="Performance">
+                    <div class="dashboard-content">
+                        <div class="header-title">
+                            <h1>Agent Performance</h1>
+                            <p>Real-time metrics and historical data.</p>
+                        </div>
+                        
+                        <div class="grid-layout" style="margin-bottom: 24px; grid-template-columns: 1fr 1fr 1fr;">
+                            <div class="panel" style="padding: 24px;">
+                                <span class="label text-muted" style="font-size: 0.8rem; text-transform: uppercase;">Avg Handle Time</span>
+                                <h2 style="font-size: 2rem; margin-top: 8px;">2m 14s <span style="color: var(--success); font-size: 0.9rem;">↓ 12%</span></h2>
+                            </div>
+                            <div class="panel" style="padding: 24px;">
+                                <span class="label text-muted" style="font-size: 0.8rem; text-transform: uppercase;">Customer Satisfaction</span>
+                                <h2 style="font-size: 2rem; margin-top: 8px;">98.4% <span style="color: var(--success); font-size: 0.9rem;">↑ 2.1%</span></h2>
+                            </div>
+                            <div class="panel" style="padding: 24px;">
+                                <span class="label text-muted" style="font-size: 0.8rem; text-transform: uppercase;">Tickets Resolved</span>
+                                <h2 style="font-size: 2rem; margin-top: 8px;">1,432 <span style="color: var(--warning); font-size: 0.9rem;">- 0%</span></h2>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h2><i class="ph ph-chart-bar"></i> Resolution Trends</h2>
+                            </div>
+                            <div class="panel-body" style="height: 350px; position: relative;">
+                                <canvas id="performanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal for New Ticket -->
+    <div id="ticketModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Create New Ticket</h2>
+                <button class="close-btn" id="closeModalBtn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" id="tCustomer" placeholder="e.g. Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label>Issue Summary</label>
+                    <input type="text" id="tIssue" placeholder="e.g. Needs password reset">
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="tPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Urgent">Urgent</option>
+                    </select>
+                </div>
+                <button class="primary-btn full-width" id="submitTicketBtn" style="margin-top: 16px;">Create Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <script src="app.js?v=3"></script>
+</body>
+</html>
